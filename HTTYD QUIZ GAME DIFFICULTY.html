@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@300;400;500;600;700&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Playpen+Sans:wght@100..800&family=Silkscreen:wght@400;700&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+
+    <style>
+     body {
+    background-image: url("HTTYDbackgroundPixel.png");
+    background-size: cover;
+    font-family: "Silkscreen", cursive;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;   
+    height: 100vh;
+      }
+
+    .container {
+    background-color: rgb(244, 224, 113);
+    padding: 2rem 3rem;
+    border-radius: 10px;
+    height: 70vh;
+    width: 120vh;
+    }
+
+     #überschrift {
+        font-size: 60px;
+        color: rgb(202, 2, 2);
+        font-weight: 900;
+        letter-spacing: 1px;
+        position: relative;
+        top: 10px;
+        margin-left: 150px;
+        text-align: center;
+        margin: 0 auto;
+        }
+
+     .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 20px;
+        margin-top: 80px;
+     }
+
+     button {
+        background-color: rgb(0, 198, 0);
+        color: white;
+        font-size: 2rem;
+        font-family: "Silkscreen", cursive;
+        font-weight: 900;
+        letter-spacing: 2px;
+        padding: 15px 25px;
+    
+     }
+
+   </style>
+    <body>
+   <div class="container">
+     <h1 id="überschrift">Select a difficulty</h1>
+     
+        <div class="buttons">
+        <button id="buttonOne"></button>
+        <button id="buttonTwo"></button>
+        <button id="buttonThree"></button>
+       </div>
+    </div>
+    </body>
+
+    <script>
+        window.addEventListener("DOMContentLoaded", function() {
+        const selectedLang = localStorage.getItem("selectedLang");
+
+        if (selectedLang === "deutsch") {
+             document.getElementById("überschrift").textContent = "Wähle einen Schwierigkeitsgrad";
+             document.getElementById("buttonOne").textContent = "Leicht";
+             document.getElementById("buttonTwo").textContent = "Mittel";
+             document.getElementById("buttonThree").textContent = "Schwer";
+         } else {
+             document.getElementById("überschrift").textContent = "Select a difficulty";
+             document.getElementById("buttonOne").textContent = "Easy";
+             document.getElementById("buttonTwo").textContent = "Medium";
+             document.getElementById("buttonThree").textContent = "Hard";
+         }
+        })
+        document.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", function() {
+          const value = this.innerText;
+          localStorage.setItem("quizDifficulty", value); 
+          window.location.href = "HTTYD QUIZ GAME QUIZ.html"; 
+
+        });
+      });
+    </script>
+    </html>

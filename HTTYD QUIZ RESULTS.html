@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practice</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Unicase:wght@300;400;500;600;700&family=Fira+Sans:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&family=Playpen+Sans:wght@100..800&family=Silkscreen:wght@400;700&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+    <style>
+
+    body {
+    background-image: url("HTTYDbackgroundPixel.png");
+    background-size: cover;
+    font-family: "Silkscreen", cursive;
+    display: flex;
+    flex-direction: column; 
+    justify-content: center; 
+    align-items: center;   
+    height: 100vh;
+      }
+
+    .container {
+    background-color: rgb(244, 224, 113);
+    padding: 2rem 3rem;
+    border-radius: 10px;
+    height: 70vh;
+    width: 120vh;
+    overflow-y: auto; 
+    }
+
+    #ÜberschriftOne {
+        font-size: 60px;
+        color: rgb(202, 2, 2);
+        font-weight: 900;
+        letter-spacing: 1px;
+        position: relative;
+        top: 10px;
+        margin-left: 150px;
+        text-align: center;
+        margin: 0 auto;
+        }
+
+    #scoreText {
+        margin-top: 40px;
+        margin-left: 170px;
+    }
+
+   #details {
+        margin-top: 40px;
+        margin-left: 170px;
+    }
+   </style>
+   <body>
+<div class="container">
+    <h1 id="ÜberschriftOne">Auswertung</h1>
+    <p id="scoreText"></p>
+    <div id="details"></div>
+</div> 
+
+<script>
+    
+window.addEventListener("DOMContentLoaded", function() {
+    const selectedLang = localStorage.getItem("selectedLang") || "english";
+
+    const gespeicherteErgebnisse = JSON.parse(localStorage.getItem("quizResults")) || [];
+    const scoreText = document.getElementById("scoreText");
+    const details = document.getElementById("details");
+
+    let richtig = 0;
+
+    gespeicherteErgebnisse.forEach((item, index) => {
+        if(item.warRichtig) richtig++;
+
+        const block = document.createElement("div");
+        block.style.marginBottom = "20px";
+
+        const frage = document.createElement("p");
+        frage.style.fontWeight = "bold";
+
+        const antwort = document.createElement("p");
+        const status = document.createElement("p");
+
+        if(selectedLang === "deutsch") {
+            frage.textContent = "Frage " + (index+1) + ": " + item.frage;
+            antwort.textContent = "Richtige Antwort: " + item.richtigeAntwort;
+            status.textContent = item.warRichtig ? "✔ Richtig" : "✘ Falsch";
+        } else {
+            frage.textContent = "Question " + (index+1) + ": " + item.frage;
+            antwort.textContent = "Correct Answer: " + item.richtigeAntwort;
+            status.textContent = item.warRichtig ? "✔ Correct" : "✘ Wrong";
+        }
+
+        status.style.color = item.warRichtig ? "green" : "red";
+
+        block.appendChild(frage);
+        block.appendChild(antwort);
+        block.appendChild(status);
+        details.appendChild(block);
+    });
+
+    if(selectedLang === "deutsch") {
+        scoreText.textContent = "Du hast " + richtig + " von " + gespeicherteErgebnisse.length + " richtig!";
+        document.getElementById("ÜberschriftOne").textContent = "Auswertung";
+    } else {
+        scoreText.textContent = "You got " + richtig + " out of " + gespeicherteErgebnisse.length + " correct!";
+        document.getElementById("ÜberschriftOne").textContent = "Results";
+    }
+});
+</script>

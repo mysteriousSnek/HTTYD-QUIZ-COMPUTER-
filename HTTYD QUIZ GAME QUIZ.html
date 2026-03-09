@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HTTYD Quiz</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+body {
+  background-image: url("HTTYDbackgroundPixel.png");
+  background-size: cover;
+  font-family: "Silkscreen", cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.container {
+  background-color: rgb(244, 224, 113);
+  padding: 2rem 3rem;
+  border-radius: 10px;
+  height: 70vh;
+  width: 120vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow-y: auto;
+}
+#überschrift {
+  font-size: 50px;
+  color: rgb(202, 2, 2);
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 50px;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+button {
+  font-family: "Silkscreen", cursive;
+  background-color: rgb(0, 198, 0);
+  color: white;
+  font-size: 2rem;
+  font-weight: 900;
+  padding: 15px 20px;
+  width: 400px;
+  height: 120px;
+  overflow-y: auto;
+}
+</style>
+</head>
+<body>
+<div class="container">
+  <h1 id="überschrift"></h1>
+  <div class="buttons">
+    <button id="buttonOne"></button>
+    <button id="buttonTwo"></button>
+    <button id="buttonThree"></button>
+    <button id="buttonFour"></button>
+  </div>
+</div>
+
+<script>
+
+const Quiz = [
+                    
+{id:1, Frage:{deutsch:"Wie heißt die Heimat des Stammes der Hooligans?", english:"What is the homeland of the Hooligan tribe called?"}, Antworten:{deutsch:["Dracheninsel","Berk","Berserker Insel","Die Insel der Verbannten"], english:["Dragon Island","Berk","Berserker Island","Outcast Island"]}, richtig:1, difficulty:"Leicht"},
+{id:2, Frage:{deutsch:"Welche Drachenklasse gibt es nicht?", english:"Which dragon class does not exist?"}, Antworten:{deutsch:["Gesteinsklasse","Angriffsklasse","Phantomklasse","Wackersteinklasse"], english:["Rock Class","Strike Class","Mystery Class","Boulder Class"]}, richtig:0, difficulty:"Leicht"},
+{id:3, Frage:{deutsch:"Zu welcher Drachenart gehört Ohnezahn?", english:"Which dragon species does Toothless belong to?"}, Antworten:{deutsch:["Nachtschatten","Roter Tod","Schrecklicher Schrecken","Skrill"], english:["Night Fury","Red Death","Terrible Terror","Skrill"]}, richtig:0, difficulty:"Leicht"},
+{id:4, Frage:{deutsch:"Wie heißt der Hauptcharackter in Drachenzähmen leicht gemacht?", english:"What is the name of the main character in How to Train Your Dragon?"}, Antworten:{deutsch:["Haudrauf der Stoische","Grobian der Rülpser","Hicks","Pflegma"], english:["Stoick the Vast","Gobber the Belch","Hiccup","Pflegma"]}, richtig:2, difficulty:"Leicht"},
+{id:5, Frage:{deutsch:"Wie heißt der Drache, den Hicks zähmt?", english:"What is the name of the dragon that Hiccup tames?"}, Antworten:{deutsch:["Krumme Kralle","Schwarzzahn","Ohnezahn","Hakenzahn"], english:["Crookedclaw","Blacktooth","Toothless","Hookfang"]}, richtig:2, difficulty:"Leicht"},
+{id:6, Frage:{deutsch:"Wie heißt Hicks Mutter?", english:"What is the name of Hiccup's mother?"}, Antworten:{deutsch:["Valka","Mala","Valhallarama","Cressida"], english:["Valka","Mala","Valhallarama","Cressida"]}, richtig:0, difficulty:"Leicht"},
+{id:7, Frage:{deutsch:"Wie heißt Hicks Vater?", english:"What is the name of Hiccup's father?"}, Antworten:{deutsch:["Kotzbakke Jorgenson","Haudrauf der Stoische","Bärbeißer der Gewaltige","Grobian der Rülpser"], english:["Spitelout Jorgenson","Stoick the Vast","Baggybum the Beerbelly","Gobber the Belch"]}, richtig:1, difficulty:"Leicht"},
+{id:8, Frage:{deutsch:"Wie viele Filme von Drachenzähmen leicht gemacht gibt es?", english:"How many How to Train Your Dragon movies are there?"}, Antworten:{deutsch:["6","4","2","3"], english:["6","4","2","3"]}, richtig:3, difficulty:"Leicht"},
+{id:9, Frage:{deutsch:"Welche Farbe hat Ohnezahn", english:"What color is Toothless?"}, Antworten:{deutsch:["Rot","Emerald Grün","Schwarz","Braun"], english:["Red","Emerald Green","Black","Brown"]}, richtig:2, difficulty:"Leicht"},
+{id:10, Frage:{deutsch:"Wogegen kämpfen die Wikinger im 1. Film? (Ende)", english:"What are the Vikings fighting against at the end of the first movie?"}, Antworten:{deutsch:["Roter Tod","Alvin der Heimtückische","Nachtschatten","Grüner Tod"], english:["Red Death","Alvin the Treacherous","Night Fury","Green Death"]}, richtig:0, difficulty:"Leicht"},
+{id:11, Frage:{deutsch:"Wer ist der Antagonist des 2. Film?", english:"Who is the antagonist of the second movie?"}, Antworten:{deutsch:["Valka","Haudrauf der Stoische","Grüner Tod","Drago Blutfaust"], english:["Valka","Stoick the Vast","Green Death","Drago Bludvist"]}, richtig:3, difficulty:"Leicht"},
+{id:12, Frage:{deutsch:"Wer ist der Antagonist des 3. Film?", english:"Who is the antagonist of the third movie?"}, Antworten:{deutsch:["Tagschatten","Valka","Grimmel der Grisly", "Rotzbakke Jorgenson"], english:["Light Fury","Valka","Grimmel the Grisly","Snotlout Jorgenson"]}, richtig:2, difficulty:"Leicht"},
+{id:13, Frage:{deutsch:"Wer ist das Oberhaupt des Stammes der Hooligans?", english:"Who is the leader of the Hooligan tribe?"}, Antworten:{deutsch:["Haudrauf der Stoische","Hicks","Rotzbakke Jorgenson","Grobian der Rülpser"], english:["Stoick the Vast","Hiccup","Snotlout Jorgenson","Gobber the Belch"]}, richtig:0, difficulty:"Leicht"},
+{id:14, Frage:{deutsch:"Zu welcher Drachenklasse gehört der Riesenhafte Albtraum?", english:"Which dragon class does the Monstrous Nightmare belong to?"}, Antworten:{deutsch:["Phantomklasse","Chaosklasse","Gesteinsklasse","Angriffsklasse"], english:["Mystery Class","Stoker Class","Rock Class","Strike Class"]}, richtig:1, difficulty:"Leicht"},
+{id:15, Frage:{deutsch:"Wie heißt die blaue Drachenart im 1. Film?", english:"What is the name of the Blue Dragon species in the first movie?"}, Antworten:{deutsch:["Flammenpeitscher","Grausamer Gronckel","Tödlicher Nadder","Wahnsinniger Zipper"], english:["Flame Whipper","Gruesome Gronckle","Deadly Nadder","Hideous Zippleback"]}, richtig:2, difficulty:"Leicht"},
+{id:16, Frage:{deutsch:"Wie nennt man den König der Drachen noch?", english:"What else is the King of Dragons called?"}, Antworten:{deutsch:["Grausamer Gronckel","Katastrophaler Kiesklops","Großer Überwilder","Drago Blutfaust"], english:["Gruesome Gronckle","Catastrophic Quaken","Bewilderbeast","Drago Bludvist"]}, richtig:2, difficulty:"Leicht"},
+{id:17, Frage:{deutsch:"Was verliert Hicks am Ende des 1. Films?", english:"What does Hiccup lose at the end of the first movie?"}, Antworten:{deutsch:["Sein Bein","Ohnezahn","Seinen Stamm","Seine Heimat"], english:["His leg","Toothless","His tribe","His homeland"]}, richtig:0, difficulty:"Leicht"},
+{id:18, Frage:{deutsch:"Wie endet die Beziehung zwischen Menschen und Drachen am Ende der Trilogie?", english:"How does the relationship between humans and dragons end at the conclusion of the trilogy?"}, Antworten:{deutsch:["Beide leben in der Geheimen Welt","Alle bleiben auf Berk","Die Menschen verschwinden","Beide trennen sich"], english:["Both live in the Hidden World","Everyone stays on Berk","Humans disappear","Both separate"]}, richtig:3, difficulty:"Leicht"},
+{id:19, Frage:{deutsch:"Was benutzt Hicks, um Ohnezahn zu fliegen?", english:"What does Hiccup use to fly Toothless?"}, Antworten:{deutsch:["Eine Kette","Ein Seil","Ein Konstrukt aus Ästen","Eine Prothese"], english:["A chain","A rope","A structure of branches","A prosthetic"]}, richtig:3, difficulty:"Leicht"},
+{id:20, Frage:{deutsch:"Wie heißsen die Zwillinge?", english:"What are the names of the twins?"}, Antworten:{deutsch:["Agnuss und Graffnuss","Kotz und Würg","Raffnuss und Taffnuss","Hicks und Rotzbakke"], english:["Agnut and Gruffnut","Barf and Belch","Ruffnut and Tuffnut","Hiccup and Snotlout"]}, richtig:2, difficulty:"Leicht"},
+{id:21, Frage:{deutsch:"Wie heißst der Drache von Astrid?", english:"What is the name of Astrid's dragon?"}, Antworten:{deutsch:["Sturmpfeil","Hakenzahn","Pfeilsturm","Zahnhaken"], english:["Stormfly","Hookfang","Arrowstorm","Fanghook"]}, richtig:0, difficulty:"Leicht"},
+{id:22, Frage:{deutsch:"Welcher Charackter stirbt im 2. Film?", english:"Which character dies in the second movie?"}, Antworten:{deutsch:["Astrid Hofferson","Valka","Grobian der Rülpser","Haudrauf der Stoische"], english:["Astrid Hofferson","Valka","Gobber the Belch","Stoick the Vast"]}, richtig:3, difficulty:"Leicht"},
+{id:23, Frage:{deutsch:"'Der ruchlose Spross von Blitzschlag und Gevatter Tod' Wer ist gemeint?", english:"'The unholy offspring of lightning and death itself' – Who is meant?"}, Antworten:{deutsch:["Roter Tod","Nachtschatten","Drago Blutfaust","Haudrauf der Stoische"], english:["Red Death","Night Fury","Drago Bludvist","Stoick the Vast"]}, richtig:1, difficulty:"Leicht"},
+{id:24, Frage:{deutsch:"Wonach suchen die Wikinger im 3. Film?", english:"What are the Vikings searching for in the third movie?"}, Antworten:{deutsch:["Nach der Geheimen Welt","Nach Valka","Nach Astrids verlorenem Vater","Nach mehr Drachenarten"], english:["For the Hidden World","For Valka","For Astrid's lost father","For more dragon species"]}, richtig:0, difficulty:"Leicht"},
+{id:25, Frage:{deutsch:"Wem begegnet Ohnezahn im 3. Film", english:"Who does Toothless meet in the third movie?"}, Antworten:{deutsch:["Haudrauf dem Stoischen","Einem neuen Wikingerstamm","Einer Klapperschlange","Einem Tagschatten"], english:["Stoick the Vast","A new Viking tribe","A rattlesnake","A Light Fury"]}, richtig:3, difficulty:"Leicht"},
+{id:26, Frage:{deutsch:"Aus wie vielen Mitgliedern besteht die Gang?", english:"How many members are in the gang?"}, Antworten:{deutsch:["3","5","6","11"], english:["3","5","6","11"]}, richtig:2, difficulty:"Leicht"},
+{id:27, Frage:{deutsch:"Wie viele Körperteile fehlen Grobian?", english:"How many body parts is Gobber missing?"}, Antworten:{deutsch:["1","3","2","Keine"], english:["1","3","2","None"]}, richtig:2, difficulty:"Leicht"},
+{id:28, Frage:{deutsch:"Wie heißst Rotzbakkes Drache?", english:"What is Snotlout's dragon called?"}, Antworten:{deutsch:["Feuerwurm","Fleischklops","Hakenzahn","Flammenpeitsche"], english:["Fireworm","Meatlug","Hookfang","Flamewhipper"]}, richtig:2, difficulty:"Leicht"},
+{id:29, Frage:{deutsch:"Wie heißst Fischbeins Drache?", english:"What is Fishlegs' dragon called?"}, Antworten:{deutsch:["Fleischklops","Horrorkuh","Ohnezahn","Sturmbringer"], english:["Meatlug","Horrorcow","Toothless","Stormcutter"]}, richtig:0, difficulty:"Leicht"},
+{id:30, Frage:{deutsch:"Welchen Beruf hat Grobian im 1. Film?", english:"What is Gobber's profession in the first movie?"}, Antworten:{deutsch:["Küchenhilfe","Musikant","Landwirt","Waffenschmidt"], english:["Kitchen helper","Musician","Farmer","Blacksmith"]}, richtig:3, difficulty:"Leicht"},
+                      
+{id:31, Frage:{deutsch:"Wann erschien der erste Drachenzähmen leicht gemacht Film?", english:"When was the first How to Train Your Dragon movie released?"}, Antworten:{deutsch:["2010","2011","2009","2012"], english:["2010","2011","2009","2012"]}, richtig:0, difficulty:"Mittel"},
+{id:32, Frage:{deutsch:"Wann erschien Drachenzähmen leicht gemacht 2?", english:"When was How to Train Your Dragon 2 released?"}, Antworten:{deutsch:["2015","2013","2014","2016"], english:["2015","2013","2014","2016"]}, richtig:2, difficulty:"Mittel"},
+{id:33, Frage:{deutsch:"Wann erschien Drachenzähmen leicht gemacht: Die geheime Welt?", english:"When was How to Train Your Dragon: The Hidden World released?"}, Antworten:{deutsch:["2018","2019","2020","2017"], english:["2018","2019","2020","2017"]}, richtig:1, difficulty:"Mittel"},
+{id:34, Frage:{deutsch:"Wer führte Regie beim ersten Film?", english:"Who directed the first movie?"}, Antworten:{deutsch:["Chris Sanders","Dean DeBlois und John Powell","Chris Sanders und John Powell","Chris Sanders und Dean DeBlois"], english:["Chris Sanders","Dean DeBlois and John Powell","Chris Sanders and John Powell","Chris Sanders and Dean DeBlois"]}, richtig:3, difficulty:"Mittel"},
+{id:35, Frage:{deutsch:"Wer führte Regie beim zweiten Film?", english:"Who directed the second movie?"}, Antworten:{deutsch:["Chris Sanders und Dean DeBlois","Dean DeBlois","Chris Sanders und Cressida Cowell","Chris Sanders"], english:["Chris Sanders and Dean DeBlois","Dean DeBlois","Chris Sanders and Cressida Cowell","Chris Sanders"]}, richtig:1, difficulty:"Mittel"},
+{id:36, Frage:{deutsch:"Wer führte Regie beim dritten Film?", english:"Who directed the third movie?"}, Antworten:{deutsch:["Dean DeBlois","Cressida Cowell","Chris Sanders und Dean DeBlois","Cressida Cowell und Dean DeBlois"], english:["Dean DeBlois","Cressida Cowell","Chris Sanders and Dean DeBlois","Cressida Cowell and Dean DeBlois"]}, richtig:0, difficulty:"Mittel"},
+{id:37, Frage:{deutsch:"Wer hat die Buchreihe How to Train Your Dragon geschrieben?", english:"Who wrote the How to Train Your Dragon book series?"}, Antworten:{deutsch:["America Ferrera","Cressida Bonas","Cressida Cowell","Roger Deakins"], english:["America Ferrera","Cressida Bonas","Cressida Cowell","Roger Deakins"]}, richtig:2, difficulty:"Mittel"},
+{id:38, Frage:{deutsch:"Wer hat die Filmmusik für Drachenzähmen leicht gemacht komponiert?", english:"Who composed the music for How to Train Your Dragon?"}, Antworten:{deutsch:["Jay Baruchel","John Phillips","John Powell","Jack Baruchel"], english:["Jay Baruchel","John Phillips","John Powell","Jack Baruchel"]}, richtig:2, difficulty:"Mittel"},
+{id:39, Frage:{deutsch:"Welches Animationsstudio produzierte die Filme?", english:"Which animation studio produced the movies?"}, Antworten:{deutsch:["Sony Pictures Animation","DreamWorks Animation","Pixar Animation Studios","Illumination Entertainment"], english:["Sony Pictures Animation","DreamWorks Animation","Pixar Animation Studios","Illumination Entertainment"]}, richtig:1, difficulty:"Mittel"},
+{id:40, Frage:{deutsch:"Wie hoch ist das Schusslimit des Nachtschattens?", english:"What is the shot limit of the Night Fury?"}, Antworten:{deutsch:["6","4","20","10"], english:["6","4","20","10"]}, richtig:0, difficulty:"Mittel"},
+{id:41, Frage:{deutsch:"Zu welcher Drachenklasse gehört der Glutkessel?", english:"Which dragon class does the Scauldron belong to?"}, Antworten:{deutsch:["Phantomklasse","Chaosklasse","Pfeilklasse","Gezeitenklasse"], english:["Mystery Class","Stoker Class","Sharp Class","Tidal Class"]}, richtig:3, difficulty:"Mittel"},
+{id:42, Frage:{deutsch:"Zu welcher Drachenklasse gehört der Flüsternder Tod?", english:"Which dragon class does the Whispering Death belong to?"}, Antworten:{deutsch:["Angriffsklasse","Wackersteinklasse","Pfeilklasse","Chaosklasse"], english:["Strike Class","Boulder Class","Sharp Class","Stoker Class"]}, richtig:1, difficulty:"Mittel"},
+{id:43, Frage:{deutsch:"Was speit der Tödliche Nadder für ein Feuer?", english:"What type of fire does the Deadly Nadder breathe?"}, Antworten:{deutsch:["Magnesium-Feuer","Lavabrocken","Ringförmiges Feuer","Kerosin-Feuer"], english:["Magnesium Fire","Lava Rocks","Ring-Shaped Fire","Kerosene Fire"]}, richtig:0, difficulty:"Mittel"},
+{id:44, Frage:{deutsch:"Wie heißt der erste Drache von Haudrauf?", english:"What is the name of Stoick's first dragon?"}, Antworten:{deutsch:["Thornado","Pesthauch","Schädelbrecher","Hakenzahn"], english:["Thornado","Newtsbreath","Skullcrusher","Hookfang"]}, richtig:0, difficulty:"Mittel"},
+{id:45, Frage:{deutsch:"Wer ist die Dorfälteste von Berk?", english:"Who is the village elder of Berk?"}, Antworten:{deutsch:["Gretel","Gothi","Pflegma","Valka"], english:["Gretel","Gothi","Pflegma","Valka"]}, richtig:1, difficulty:"Mittel"},
+{id:46, Frage:{deutsch:"Wie lange war Valka verschwunden?", english:"How long was Valka missing?"}, Antworten:{deutsch:["2 Jahre","10 Jahre","23 Jahre","20 Jahre"], english:["2 years","10 years","23 years","20 years"]}, richtig:3, difficulty:"Mittel"},
+{id:47, Frage:{deutsch:"Welche Drachenart hat Valka entführt?", english:"What dragon species took Valka?"}, Antworten:{deutsch:["Großer Überwilder","Sturmbrecher","Riesenhafter Albtraum","Gronckle"], english:["Bewilderbeast","Stormcutter","Monstrous Nightmare","Gronckle"]}, richtig:1, difficulty:"Mittel"},
+{id:48, Frage:{deutsch:"Wer ist der Anführer der Berserker?", english:"Who is the leader of the Berserkers?"}, Antworten:{deutsch:["Drago Blutfaust","Alvin der Heimtückische","Dagur der Durchgeknallte","Eret, Sohn von Eret"], english:["Drago Bludvist","Alvin the Treacherous","Dagur the Deranged","Eret, son of Eret"]}, richtig:2, difficulty:"Mittel"},
+{id:49, Frage:{deutsch:"Wie nennen die Drachenreiter die Insel, die sie in Dragons: Auf zu neuen Ufern besiedeln?", english:"What do the dragon riders call the island they settle in Dragons: Race to the Edge?"}, Antworten:{deutsch:["Dichtnebelgebirge","Drachenfestung","Neu Berk","Drachenbasis"], english:["Badmist Mountains","Dragon's Fortress","New Berk","Dragon's Edge"]}, richtig:3, difficulty:"Mittel"},
+{id:50, Frage:{deutsch:"Wer ist das Stammesoberhaupt der Verbannten?", english:"Who is the tribal leader of the Outcasts?"}, Antworten:{deutsch:["Krogan","Dagur der Durchgeknallte","Alvin der Heimtückische","Grimmel der Grisly"], english:["Krogan","Dagur the Deranged","Alvin the Treacherous","Grimmel the Grisly"]}, richtig:2, difficulty:"Mittel"},
+{id:51, Frage:{deutsch:"Wie heißt der Bruder von Viggo Grimborn?", english:"What is the name of Viggo Grimborn's brother?"}, Antworten:{deutsch:["Ryker Grimborn","Pütz Grimborn","Krogan Grimborn","Vorg Grimborn"], english:["Ryker Grimborn","Bucket Grimborn","Krogan Grimborn","Vorg Grimborn"]}, richtig:0, difficulty:"Mittel"},
+{id:52, Frage:{deutsch:"Wie heißst Heidruns Drache?", english:"What is the name of Heather's dragon?"}, Antworten:{deutsch:["Wolkenspringer","Windfang","Klingenpeitsche","Scharfzahn"], english:["Cloudjumper","Windshear","Razorwhip","Sharptooth"]}, richtig:1, difficulty:"Mittel"},
+{id:53, Frage:{deutsch:"Wie heißen die Kinder von Hicks und Astrid?", english:"What are the names of Hiccup and Astrid's children?"}, Antworten:{deutsch:["Camicazi und Algarick","Heidrun und Dagur","Zephyr und Nuffink","Viggo und Ryker"], english:["Camicazi and Algarick","Heather and Dagur","Zephyr and Nuffink","Viggo and Ryker"]}, richtig:2, difficulty:"Mittel"},
+{id:54, Frage:{deutsch:"Was speit der Todsinger?", english:"What does the Death Song breathe?"}, Antworten:{deutsch:["Kerosin-Feuer","Schnell härtende bernsteinähnliche Flüssigkeit","Flammenkopie","Hoch entzündliche ätzende Säure"], english:["Kerosene Fire","Amber-like substance that hardens quickly","Flame Copy","Rabid acid flame bursts"]}, richtig:1, difficulty:"Mittel"},
+{id:55, Frage:{deutsch:"Was können Gronckel herstellen?", english:"What can Gronckles produce?"}, Antworten:{deutsch:["Rauchwolken","Glühende Splittermunition","Gronckel-Eisen","Gronckel-Lavagerüst"], english:["Smoke Clouds","Incendiary Shrapnel Ammunition","Gronckle Iron","Gronckle Lava Armor"]}, richtig:2, difficulty:"Mittel"},
+{id:56, Frage:{deutsch:"Warum verlassen die Wikinger Berk?", english:"Why do the Vikings leave Berk?"}, Antworten:{deutsch:["Ihnen wurde langweilig","Haudrauf wollte es","Um den Tagschatten zu finden","Um die geheime Welt zu finden"], english:["They got bored","Stoick wanted it","To find the Light Fury","To find the Hidden World"]}, richtig:3, difficulty:"Mittel"},
+{id:57, Frage:{deutsch:"Warum erschießt Ohnezahn Haudrauf?", english:"Why does Toothless shoot Stoick?"}, Antworten:{deutsch:["Er wurde vom Alpha kontrolliert","Haudrauf verbündete sich mit dem Antagonisten","Ohnezahn reagiert instinktiv auf eine Bedrohung","Er hat sich verschossen"], english:["He was controlled by the Alpha","Stoick allied with the antagonist","Toothless reacted instinctively to a threat","He missed"]}, richtig:0, difficulty:"Mittel"},
+{id:58, Frage:{deutsch:"Wie haben die Wikinger das Nest der Drachen endeckt?", english:"How did the Vikings discover the dragons' nest?"}, Antworten:{deutsch:["Sie haben es zufällig endeckt","Ohnezahn hat ihnen den Weg unabsichtlich gewiesen","Hicks hat es ihnen gezeigt","Haben sie nie"], english:["They discovered it by accident","Toothless unintentional led them there","Hiccup showed them","They never did"]}, richtig:1, difficulty:"Mittel"},
+{id:59, Frage:{deutsch:"Welche Drachenart beschützt die Beschützer des Flügels?", english:"Which dragon species protects the Defenders of the Wing?"}, Antworten:{deutsch:["Gronckel","Klingenpeitschling","Eruptodon","Der Große Überwilde"], english:["Gronckle","Razorwhip","Eruptodon","Bewilderbeast"]}, richtig:2, difficulty:"Mittel"},
+{id:60, Frage:{deutsch:"Warum siedeln die Wikinger auf die Insel der Drachen?", english:"Why do the Vikings settle on Dragon Island?"}, Antworten:{deutsch:["Zum Schutz der Drachen","Wegen dem Krieg","Um die Drachen zu erforschen","Haben sie nie"], english:["To protect the dragons","Because of the war","To study the dragons","They never did"]}, richtig:3, difficulty:"Mittel"},
+
+{id:61, Frage:{deutsch:"An welchem Datum wurde der erste Drachenzähmen leicht gemacht Film offiziell veröffentlicht? (US)", english:"On what date was the first How to Train Your Dragon movie released? (US)"}, Antworten:{deutsch:["03.03.2010","26.03.2010","31.03.2010","25.03.2010"], english:["03/03/2010","26/03/2010","31/03/2010","25/03/2010"]}, richtig:1, difficulty:"Schwer"},
+{id:62, Frage:{deutsch:"An welchem Datum wurde Drachenzähmen leicht gemacht 2 offiziell veröffentlicht? (US)", english:"On what date was How to Train Your Dragon 2 officially released? (US)"}, Antworten:{deutsch:["25.06.2014","25.07.2014","13.06.2014","04.06.2014"], english:["25/06/2014","25/07/2014","13/06/2014","04/06/2014"]}, richtig:2, difficulty:"Schwer"},
+{id:63, Frage:{deutsch:"An welchem Datum wurde Drachenzähmen leicht gemacht: Die geheime Welt offiziell veröffentlicht? (US)", english:"On what date was How to Train Your Dragon: The Hidden World officially released? (US)"}, Antworten:{deutsch:["22.02.2019","19.02.2019","07.02.2020","26.01.2019"], english:["22/02/2019","19/02/2019","07/02/2020","26/01/2019"]}, richtig:0, difficulty:"Schwer"},
+{id:64, Frage:{deutsch:"Wer war der offizielle Verleih/Distributor vom ersten Drachenzähmen leicht gemacht Film?", english:"Who was the official distributor of the first How to Train Your Dragon film?"}, Antworten:{deutsch:["Sony Pictures Releasing","Warner Bros. Pictures","Universal Pictures","Paramount Pictures"], english:["Sony Pictures Releasing","Warner Bros. Pictures","Universal Pictures","Paramount Pictures"]}, richtig:3, difficulty:"Schwer"},
+{id:65, Frage:{deutsch:"Wer war der offizielle Verleih/Distributor von Drachenzähmen leicht gemacht 2?", english:"Who was the official distributor of How to Train Your Dragon 2?"}, Antworten:{deutsch:["20th Century Fox","Paramount Pictures","Lionsgate","Metro-Goldwyn-Mayer (MGM)"], english:["20th Century Fox","Paramount Pictures","Lionsgate","Metro-Goldwyn-Mayer (MGM)"]}, richtig:0, difficulty:"Schwer"},
+{id:66, Frage:{deutsch:"Wer war der offizielle Verleih/Distributor von Drachenzähmen leicht gemacht: Die geheime Welt?", english:"Who was the official distributor of How to Train Your Dragon: The Hidden World?"}, Antworten:{deutsch:["United International Pictures","Metro-Goldwyn-Mayer (MGM)","Universal Pictures","20th Century Fox"], english:["United International Pictures","Metro-Goldwyn-Mayer (MGM)","Universal Pictures","20th Century Fox"]}, richtig:2, difficulty:"Schwer"},
+{id:67, Frage:{deutsch:"Vom wem wird Raffnuss in der englischen original Fassung gesprochen?", english:"Who voices Ruffnut in the original English version?"}, Antworten:{deutsch:["Maryann Brandon","Cate Blanchett","Bonnie Arnold","Kristen Wiig"], english:["Maryann Brandon","Cate Blanchett","Bonnie Arnold","Kristen Wiig"]}, richtig:3, difficulty:"Schwer"},
+{id:68, Frage:{deutsch:"Vom wem wird Fischbein in der englischen original Fassung gesprochen?", english:"Who voices Fishlegs in the original English version?"}, Antworten:{deutsch:["Darren Holmes","Christopher Mintz-Plasse","Jonah Hill","Julian Dennison"], english:["Darren Holmes","Christopher Mintz-Plasse","Jonah Hill","Julian Dennison"]}, richtig:1, difficulty:"Schwer"},
+{id:69, Frage:{deutsch:"Wer war die Produzentin des ersten Drachenzähmen leicht gemacht Films?", english:"Who was the producer of the first How to Train Your Dragon film?"}, Antworten:{deutsch:["Bonnie Arnold","Cressida Cowell","Ruth Codd","Melissa Cobb"], english:["Bonnie Arnold","Cressida Cowell","Ruth Codd","Melissa Cobb"]}, richtig:0, difficulty:"Schwer"},
+{id:70, Frage:{deutsch:"Wie hoch ist das Schusslimit eines Skrills?", english:"What is the shot limit of a Skrill?"}, Antworten:{deutsch:["6","10","4","14"], english:["6","10","4","14"]}, richtig:2, difficulty:"Schwer"},
+{id:71, Frage:{deutsch:"Zu welcher Drachenklasse gehört das Rumpelhorn?", english:"Which dragon class does the Rumblehorn belong to?"}, Antworten:{deutsch:["Aufspürerklasse","Phantomklasse","Angriffsklasse","Wackersteinklasse"], english:["Tracker Class","Mystery Class","Strike Class","Boulder Class"]}, richtig:0, difficulty:"Schwer"},
+{id:72, Frage:{deutsch:"Zu welcher Drachenklasse gehört der Holzklau?", english:"Which dragon class does the Timberjack belong to?"}, Antworten:{deutsch:["Chaosklasse","Phantomklasse","Wackersteinklasse","Pfeilklasse"], english:["Stoker Class","Mystery Class","Boulder Class","Sharp Class"]}, richtig:3, difficulty:"Schwer"},
+{id:73, Frage:{deutsch:"Welches ist das tierische Vorbild des Todsingers?", english:"What animal is the Death Song based on?"}, Antworten:{deutsch:["Schmetterling","Wespe","Goldfasan","Pfau"], english:["Butterfly","Wasp","Golden Pheasant","Peacock"]}, richtig:0, difficulty:"Schwer"},
+{id:74, Frage:{deutsch:"Welche Inspiration steckt hinter der Schnappenden Falle?", english:"What was the inspiration behind the Snaptrapper?"}, Antworten:{deutsch:["Grüner Baumpython","Nepenthes-Pflanzen","Sarracenia","Venusfliegenfalle"], english:["Green Tree Python","Nepenthes plants","Sarracenia","Venus Flytrap"]}, richtig:3, difficulty:"Schwer"},
+{id:75, Frage:{deutsch:"Wohin bringt Hakenzahn Hicks in 'Ein Geschenk vom Nachtschatten'?", english:"Where does Hookfang take Hiccup in 'Gift of the Night Fury'?"}, Antworten:{deutsch:["Auf eine bisher unbekannte Insel","Auf die Nachtgleiter-Insel","Zurück nach Berk","Auf die Drachenbrutinsel"], english:["To an unknown island","To Night Glider Island","Back to Berk","To Rookery"]}, richtig:2, difficulty:"Schwer"},
+{id:76, Frage:{deutsch:"Welche Drachenart hat die Fähigkeit andere zu hypnotisieren?", english:"Which dragon species has the ability to hypnotize others?"}, Antworten:{deutsch:["Brüllender Tod","Großer Überwilder","Wechselflügler","Sandgeist"], english:["Screaming Death","Bewilderbeast","Changewing","Sand Wraith"]}, richtig:2, difficulty:"Schwer"},
+{id:77, Frage:{deutsch:"Wo hatte der Lila Tod seinen ersten Auftritt?", english:"Where did the Purple Death make its first appearance?"}, Antworten:{deutsch:["Dragons: Aufstieg von Berk","Die Legende von Ragnarok","Dragons - Aufbruch neuer Reiter","Der Erbe der Schlange"], english:["Dragons: Rise of Berk","The Legend of Ragnarok","Dragons: Dawn of New Riders","The Serpent's Heir"]}, richtig:1, difficulty:"Schwer"},
+{id:78, Frage:{deutsch:"Wann sind Feuerwürmer nicht so heiß wie gewöhnlich?", english:"When are Fireworms not as hot as usual?"}, Antworten:{deutsch:["Wenn sie verletzt sind","Wenn sie alt werden","Kurz nach dem Schlüpfen","In der nähe eines Glutkessels"], english:["When they are injured","When they grow old","Shortly after hatching","Near a Scauldron"]}, richtig:2, difficulty:"Schwer"},
+{id:79, Frage:{deutsch:"Wer von den genannten ist kein Mitglied des A-Teams?", english:"Who of the following is not a member of the A-Team?"}, Antworten:{deutsch:["Sven","Dagur","Mulch","Gothi"], english:["Sven","Dagur","Mulch","Gothi"]}, richtig:1, difficulty:"Schwer"},
+{id:80, Frage:{deutsch:"Wie heißen die 3 Baby Donnertrommler in Dragons - Die Wächter von Berk?", english:"What are the names of the 3 baby Thunderdrums in Dragons: Defenders of Berk?"}, Antworten:{deutsch:["Bing, Baam und Boom","Bing, Baam und Lloyd","Bing, Bam, und Boom","Bing, Baam und Bom"], english:["Bing, Baam and Boom","Bing, Baam and Lloyd","Bing, Bam, and Boom","Bing, Baam and Bom"]}, richtig:2, difficulty:"Schwer"},
+{id:81, Frage:{deutsch:"Wie lautet Hicks’ vollständiger Name?", english:"What is Hiccup’s full name?"}, Antworten:{deutsch:["Hicks der Hühne III","Hicks der Hüne III","Hicks Haddock der III","Hicks der Hühne II"], english:["Hiccup the Mighty III","Hiccup Horrendous Haddock III","Hiccup Horrendous Haddock II","Hiccup Haddock II"]}, richtig:1, difficulty:"Schwer"},
+{id:82, Frage:{deutsch:"Wie alt ist Heidrun in Dragons: Die Reiter von Berk?", english:"How old is Heather in Dragons: Riders of Berk?"}, Antworten:{deutsch:["14","16","15","13"], english:["14","16","15","13"]}, richtig:2, difficulty:"Schwer"},
+{id:83, Frage:{deutsch:"Welche Fähigkeit besitzt der Klingenpeitschling?", english:"What ability does the Razorwhip possess?"}, Antworten:{deutsch:["Heilender Speichel","Nachtsicht","Wärmeblick","Giftige Tränen"], english:["Healing saliva","Night vision","Thermal vision","Poisonous tears"]}, richtig:3, difficulty:"Schwer"},
+{id:84, Frage:{deutsch:"Wie heißt Hicks’ Flammenschwert?", english:"What is the name of Hiccup’s flaming sword?"}, Antworten:{deutsch:["Inferno","Feuerklinge","Inverno","Drakven"], english:["Inferno","Fireblade","Inverno","Drakven"]}, richtig:0, difficulty:"Schwer"},
+{id:85, Frage:{deutsch:"Wie viele Versionen von Hicks’ Fluganzug gibt es?", english:"How many versions of Hiccup’s flight suit are there?"}, Antworten:{deutsch:["3","2","4","6"], english:["3","2","4","6"]}, richtig:2, difficulty:"Schwer"},
+{id:86, Frage:{deutsch:"Wie lauten die Zutaten um Gronckel-Eisen herzustellen?", english:"What are the ingredients needed to make Gronckle Iron?"}, Antworten:{deutsch:["5x Gronckel Schuppen, 3x Eisenbarren und 2x Härtungssteine","2x Kalgstein, 1x Granit und 3x Sandstein","5x Obsidian, 4x Quarz, 3x Granit und 3x Sandstein","3x Kalksteinen, 2x Sandsteinen, 1x Eisenerz und eine Ladung Gronckellava"], english:["5x Gronckle scales, 3x iron bars and 2x hardening stones","2x limestone, 1x granite and 3x sandstone","5x obsidian, 4x quartz, 3x granite and 3x sandstone","3x limestone, 2x sandstone, 1x iron ore, and one giant spoon of hardened Gronckle lava"]}, richtig:3, difficulty:"Schwer"},
+{id:87, Frage:{deutsch:"Wo hatte der Greifender Gründling seinen ersten Auftritt?", english:"Where did the Grapple Grounder have its first appearance?"}, Antworten:{deutsch:["Der Erbe der Schlange","How to Train Your Dragon (Game)","Dragons: Aufstieg von Berk","Outcast Attack"], english:["The Serpent's Heir","How to Train Your Dragon (Game)","Dragons: Rise of Berk","Outcast Attack"]}, richtig:1, difficulty:"Schwer"},
+{id:88, Frage:{deutsch:"Welcher dieser Drachen sind Lichtempfindlich?", english:"Which of these dragons are light-sensitive?"}, Antworten:{deutsch:["Schneller Stachel, Sandspucker, Glutkessel","Glutkessel, Immerflügler, Schneller Stachel","Sandgeist, Immerflügler, Schneller Stachel","Sandspucker, Sandgeist, Flüsternder Tod"], english:["Speed Stinger, Sandbuster, Scauldron","Scauldron, Foreverwing, Speed Stinger","Sand Wraith, Foreverwing, Speed Stinger","Sandbuster, Sand Wraith, Whispering Death"]}, richtig:3, difficulty:"Schwer"},
+{id:89, Frage:{deutsch:"In welchem Jahr kam der Kurzfilm Dragons - Das Buch der Drachen raus?", english:"In which year was the short film Dragons: Book of Dragons released?"}, Antworten:{deutsch:["2011","2015","2010","2012"], english:["2011","2015","2010","2012"]}, richtig:0, difficulty:"Schwer"},
+{id:90, Frage:{deutsch:"In welchem Jahr kam der Kurzfilm Dragons - Das große Drachenrennen raus?", english:"In which year was the short film Dragons: Dawn of the Dragon Racers released?"}, Antworten:{deutsch:["2015","2014","2017","2016"], english:["2015","2014","2017","2016"]}, richtig:1, difficulty:"Schwer"}
+];
+
+const quizLength = parseInt(localStorage.getItem("quizLength"));
+const selectedDifficultyRaw = localStorage.getItem("quizDifficulty");
+const selectedLang = localStorage.getItem("selectedLang") || "deutsch";
+
+const difficultyMap = {
+  deutsch: {
+    "Leicht":"Leicht",
+    "Mittel":"Mittel",
+    "Schwer":"Schwer",
+  },
+  english: {
+    "Easy":"Leicht",
+    "Medium":"Mittel",
+    "Hard":"Schwer",
+  }
+};
+
+const selectedDifficulty = difficultyMap[selectedLang][selectedDifficultyRaw];
+
+let filteredQuiz = Quiz.filter(q => q.difficulty.toLowerCase() === selectedDifficulty.toLowerCase().trim());
+
+function shuffleArray(array){
+    for(let i=array.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [array[i], array[j]] = [array[j], array[i]];
+    }
+}
+shuffleArray(filteredQuiz);
+
+let ausgewaehlteFragen = filteredQuiz.slice(0, quizLength);
+let aktuelleFrageIndex = 0;
+
+const ueberschrift = document.getElementById("überschrift");
+const buttons = [
+    document.getElementById("buttonOne"),
+    document.getElementById("buttonTwo"),
+    document.getElementById("buttonThree"),
+    document.getElementById("buttonFour")
+];
+function neueAufgabe(){
+    if(aktuelleFrageIndex >= ausgewaehlteFragen.length){
+        window.location.href = "HTTYD QUIZ RESULTS.html";
+        return;
+    }
+    const aktuelleQuiz = ausgewaehlteFragen[aktuelleFrageIndex];
+    ueberschrift.textContent = aktuelleQuiz.Frage[selectedLang];
+    buttons.forEach((btn,i)=>{
+        btn.textContent = aktuelleQuiz.Antworten[selectedLang][i];
+    });
+}
+
+let ergebnisse = [];
+
+buttons.forEach((btn,index)=>{
+    btn.addEventListener("click",()=>{
+
+        const aktuelleQuiz = ausgewaehlteFragen[aktuelleFrageIndex];
+
+        ergebnisse.push({
+            frage: aktuelleQuiz.Frage[selectedLang],
+            richtigeAntwort: aktuelleQuiz.Antworten[selectedLang][aktuelleQuiz.richtig],
+            warRichtig: index === aktuelleQuiz.richtig
+        });
+
+        aktuelleFrageIndex++;
+
+        if(aktuelleFrageIndex >= ausgewaehlteFragen.length){
+            localStorage.setItem("quizResults", JSON.stringify(ergebnisse));
+            window.location.href = "HTTYD QUIZ RESULTS.html";
+        }else{
+            neueAufgabe();
+        }
+    });
+});
+
+
+neueAufgabe();
+</script>
+</body>
+</html>
